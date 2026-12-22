@@ -1,0 +1,154 @@
+{
+  "dogrulama_esik_taramasi": {
+    "0.10": {
+      "ornek": 80,
+      "gercek_toplam": 253,
+      "sayilan_toplam": 385,
+      "MAE": 3.175,
+      "tam_dogru": 0.175,
+      "en_cok_1_hata": 0.5125
+    },
+    "0.15": {
+      "ornek": 78,
+      "gercek_toplam": 253,
+      "sayilan_toplam": 291,
+      "MAE": 2.385,
+      "tam_dogru": 0.2179,
+      "en_cok_1_hata": 0.6282
+    },
+    "0.20": {
+      "ornek": 70,
+      "gercek_toplam": 253,
+      "sayilan_toplam": 215,
+      "MAE": 2.143,
+      "tam_dogru": 0.2857,
+      "en_cok_1_hata": 0.6286
+    },
+    "0.25": {
+      "ornek": 70,
+      "gercek_toplam": 253,
+      "sayilan_toplam": 175,
+      "MAE": 2.229,
+      "tam_dogru": 0.3286,
+      "en_cok_1_hata": 0.6
+    },
+    "0.30": {
+      "ornek": 69,
+      "gercek_toplam": 253,
+      "sayilan_toplam": 152,
+      "MAE": 2.362,
+      "tam_dogru": 0.2319,
+      "en_cok_1_hata": 0.6087
+    },
+    "0.35": {
+      "ornek": 69,
+      "gercek_toplam": 253,
+      "sayilan_toplam": 129,
+      "MAE": 2.406,
+      "tam_dogru": 0.2464,
+      "en_cok_1_hata": 0.5652
+    },
+    "0.40": {
+      "ornek": 69,
+      "gercek_toplam": 253,
+      "sayilan_toplam": 112,
+      "MAE": 2.449,
+      "tam_dogru": 0.2464,
+      "en_cok_1_hata": 0.5217
+    },
+    "0.45": {
+      "ornek": 68,
+      "gercek_toplam": 253,
+      "sayilan_toplam": 98,
+      "MAE": 2.632,
+      "tam_dogru": 0.1765,
+      "en_cok_1_hata": 0.4853
+    }
+  },
+  "secilen_esik": 0.2,
+  "test": {
+    "ornek": 67,
+    "gercek_toplam": 264,
+    "sayilan_toplam": 225,
+    "MAE": 2.343,
+    "tam_dogru": 0.2537,
+    "en_cok_1_hata": 0.5672
+  },
+  "test_adet_grubu": {
+    "1-3": {
+      "ornek": 38,
+      "gercek_toplam": 56,
+      "sayilan_toplam": 55,
+      "MAE": 1.026,
+      "tam_dogru": 0.3947,
+      "en_cok_1_hata": 0.8158
+    },
+    "4-9": {
+      "ornek": 17,
+      "gercek_toplam": 109,
+      "sayilan_toplam": 91,
+      "MAE": 3.176,
+      "tam_dogru": 0.0588,
+      "en_cok_1_hata": 0.2941
+    },
+    "10+": {
+      "ornek": 8,
+      "gercek_toplam": 99,
+      "sayilan_toplam": 63,
+      "MAE": 6.0,
+      "tam_dogru": 0.125,
+      "en_cok_1_hata": 0.125
+    }
+  },
+  "test_yakin_cekim": {
+    "ornek": 28,
+    "gercek_toplam": 62,
+    "sayilan_toplam": 80,
+    "MAE": 1.286,
+    "tam_dogru": 0.4643,
+    "en_cok_1_hata": 0.7857
+  },
+  "test_yanlis_bulunan_sinif": 4,
+  "test_sinif": {
+    "muz": {
+      "ornek": 18,
+      "gercek_toplam": 95,
+      "sayilan_toplam": 47,
+      "MAE": 3.111,
+      "tam_dogru": 0.2778,
+      "en_cok_1_hata": 0.5556
+    },
+    "elma": {
+      "ornek": 13,
+      "gercek_toplam": 26,
+      "sayilan_toplam": 17,
+      "MAE": 1.615,
+      "tam_dogru": 0.1538,
+      "en_cok_1_hata": 0.6154
+    },
+    "portakal": {
+      "ornek": 12,
+      "gercek_toplam": 28,
+      "sayilan_toplam": 36,
+      "MAE": 1.333,
+      "tam_dogru": 0.4167,
+      "en_cok_1_hata": 0.75
+    },
+    "brokoli": {
+      "ornek": 13,
+      "gercek_toplam": 70,
+      "sayilan_toplam": 58,
+      "MAE": 2.462,
+      "tam_dogru": 0.3077,
+      "en_cok_1_hata": 0.4615
+    },
+    "havuc": {
+      "ornek": 11,
+      "gercek_toplam": 45,
+      "sayilan_toplam": 67,
+      "MAE": 2.909,
+      "tam_dogru": 0.0909,
+      "en_cok_1_hata": 0.4545
+    }
+  }
+}

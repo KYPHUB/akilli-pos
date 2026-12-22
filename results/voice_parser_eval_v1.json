@@ -1,0 +1,89 @@
+{
+  "gelistirme_kumesi": {
+    "komut_sayisi": 60,
+    "intent_dogruluk": 1.0,
+    "amount_dogruluk": 1.0,
+    "customer_dogruluk": 1.0,
+    "tam_dogruluk": 1.0,
+    "hatalar": []
+  },
+  "ayrik_test_kumesi": {
+    "komut_sayisi": 40,
+    "intent_dogruluk": 0.95,
+    "amount_dogruluk": 0.95,
+    "customer_dogruluk": 0.975,
+    "tam_dogruluk": 0.875,
+    "hatalar": [
+      {
+        "metin": "Mustafa Şahin bin beş yüz lira havale yaptı",
+        "beklenen": {
+          "intent": "tahsilat",
+          "amount": 1500,
+          "customer": "Mustafa Şahin"
+        },
+        "bulunan": {
+          "intent": null,
+          "amount": 1500.0,
+          "customer": "Mustafa Şahin",
+          "uyari": []
+        }
+      },
+      {
+        "metin": "Ayşe Kaya 230 lira borçlandı",
+        "beklenen": {
+          "intent": "borc",
+          "amount": 230,
+          "customer": "Ayşe Kaya"
+        },
+        "bulunan": {
+          "intent": null,
+          "amount": 230.0,
+          "customer": "Ayşe Kaya",
+          "uyari": []
+        }
+      },
+      {
+        "metin": "Ahmet Yılmaz 2 bin 250 lira ödedi",
+        "beklenen": {
+          "intent": "tahsilat",
+          "amount": 2250,
+          "customer": "Ahmet Yılmaz"
+        },
+        "bulunan": {
+          "intent": "tahsilat",
+          "amount": 250.0,
+          "customer": "Ahmet Yılmaz",
+          "uyari": []
+        }
+      },
+      {
+        "metin": "Hüseyin Aslan'a 150 lira yaz",
+        "beklenen": {
+          "intent": "borc",
+          "amount": 150,
+          "customer": null
+        },
+        "bulunan": {
+          "intent": "borc",
+          "amount": 150.0,
+          "customer": "Hüseyin Arslan",
+          "uyari": []
+        }
+      },
+      {
+        "metin": "Zeynep Doğan'ın hesabına bir şey yaz",
+        "beklenen": {
+          "intent": "borc",
+          "amount": null,
+          "customer": "Zeynep Doğan"
+        },
+        "bulunan": {
+          "intent": "borc",
+          "amount": 1.0,
+          "customer": "Zeynep Doğan",
+          "uyari": []
+        }
+      }
+    ]
+  }
+}

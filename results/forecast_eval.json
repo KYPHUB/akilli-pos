@@ -1,0 +1,235 @@
+{
+  "pencere_sayisi": 4,
+  "ufuk_gun": 14,
+  "urun_sayisi": 36,
+  "test_gozlem": 2016,
+  "egitim_gun": 673,
+  "yontemler": {
+    "Naif": {
+      "MAE": 3.8859,
+      "RMSE": 6.3815,
+      "WAPE": 0.5027
+    },
+    "Mevsimsel naif": {
+      "MAE": 3.9628,
+      "RMSE": 6.2336,
+      "WAPE": 0.5126
+    },
+    "Hareketli ort. (28g)": {
+      "MAE": 3.2144,
+      "RMSE": 5.3397,
+      "WAPE": 0.4158
+    },
+    "Ridge regresyon": {
+      "MAE": 3.263,
+      "RMSE": 5.4848,
+      "WAPE": 0.4221
+    },
+    "Rastgele orman": {
+      "MAE": 3.1757,
+      "RMSE": 5.1178,
+      "WAPE": 0.4108
+    },
+    "Gradyan artırma (HGB)": {
+      "MAE": 3.2036,
+      "RMSE": 5.2139,
+      "WAPE": 0.4144
+    }
+  },
+  "toplam14_wape": {
+    "Naif": 0.353,
+    "Mevsimsel naif": 0.1699,
+    "Hareketli ort. (28g)": 0.1613,
+    "Ridge regresyon": 0.1887,
+    "Rastgele orman": 0.1793,
+    "Gradyan artırma (HGB)": 0.1932
+  },
+  "egitim_suresi_sn": {
+    "ridge": 0.02,
+    "rf": 9.01,
+    "hgb": 0.19
+  },
+  "hgb_en_iyi_urun_sayisi": 20,
+  "urun_bazli_wape": {
+    "Ekmek 250 g": {
+      "hgb": 0.22,
+      "mevsimsel_naif": 0.268,
+      "hareketli_ort": 0.264
+    },
+    "Süt 1 L": {
+      "hgb": 0.344,
+      "mevsimsel_naif": 0.45,
+      "hareketli_ort": 0.356
+    },
+    "Yoğurt 1 kg": {
+      "hgb": 0.449,
+      "mevsimsel_naif": 0.557,
+      "hareketli_ort": 0.422
+    },
+    "Beyaz Peynir 500 g": {
+      "hgb": 0.436,
+      "mevsimsel_naif": 0.612,
+      "hareketli_ort": 0.422
+    },
+    "Yumurta 10'lu": {
+      "hgb": 0.501,
+      "mevsimsel_naif": 0.557,
+      "hareketli_ort": 0.496
+    },
+    "Siyah Çay 1 kg": {
+      "hgb": 0.541,
+      "mevsimsel_naif": 0.758,
+      "hareketli_ort": 0.554
+    },
+    "Türk Kahvesi 100 g": {
+      "hgb": 0.484,
+      "mevsimsel_naif": 0.722,
+      "hareketli_ort": 0.544
+    },
+    "Toz Şeker 1 kg": {
+      "hgb": 0.437,
+      "mevsimsel_naif": 0.606,
+      "hareketli_ort": 0.461
+    },
+    "Buğday Unu 1 kg": {
+      "hgb": 0.49,
+      "mevsimsel_naif": 0.602,
+      "hareketli_ort": 0.484
+    },
+    "Makarna 500 g": {
+      "hgb": 0.363,
+      "mevsimsel_naif": 0.568,
+      "hareketli_ort": 0.404
+    },
+    "Pirinç 1 kg": {
+      "hgb": 0.485,
+      "mevsimsel_naif": 0.652,
+      "hareketli_ort": 0.474
+    },
+    "Kırmızı Mercimek 1 kg": {
+      "hgb": 0.49,
+      "mevsimsel_naif": 0.634,
+      "hareketli_ort": 0.5
+    },
+    "Ayçiçek Yağı 1 L": {
+      "hgb": 0.498,
+      "mevsimsel_naif": 0.611,
+      "hareketli_ort": 0.507
+    },
+    "Zeytinyağı 1 L": {
+      "hgb": 0.822,
+      "mevsimsel_naif": 0.879,
+      "hareketli_ort": 0.804
+    },
+    "Domates Salçası 830 g": {
+      "hgb": 0.507,
+      "mevsimsel_naif": 0.676,
+      "hareketli_ort": 0.5
+    },
+    "Su 0,5 L": {
+      "hgb": 0.429,
+      "mevsimsel_naif": 0.369,
+      "hareketli_ort": 0.368
+    },
+    "Su 5 L": {
+      "hgb": 0.509,
+      "mevsimsel_naif": 0.593,
+      "hareketli_ort": 0.486
+    },
+    "Kola 1 L": {
+      "hgb": 0.398,
+      "mevsimsel_naif": 0.519,
+      "hareketli_ort": 0.401
+    },
+    "Ayran 300 ml": {
+      "hgb": 0.401,
+      "mevsimsel_naif": 0.462,
+      "hareketli_ort": 0.406
+    },
+    "Meyve Suyu 1 L": {
+      "hgb": 0.527,
+      "mevsimsel_naif": 0.873,
+      "hareketli_ort": 0.533
+    },
+    "Dondurma Kornet": {
+      "hgb": 0.693,
+      "mevsimsel_naif": 0.58,
+      "hareketli_ort": 0.559
+    },
+    "Patates Cipsi 150 g": {
+      "hgb": 0.414,
+      "mevsimsel_naif": 0.644,
+      "hareketli_ort": 0.428
+    },
+    "Bisküvi 300 g": {
+      "hgb": 0.381,
+      "mevsimsel_naif": 0.579,
+      "hareketli_ort": 0.415
+    },
+    "Sütlü Çikolata 80 g": {
+      "hgb": 0.379,
+      "mevsimsel_naif": 0.471,
+      "hareketli_ort": 0.433
+    },
+    "Salep 200 g": {
+      "hgb": 1.115,
+      "mevsimsel_naif": 1.0,
+      "hareketli_ort": 1.069
+    },
+    "Çamaşır Deterjanı 3 kg": {
+      "hgb": 0.844,
+      "mevsimsel_naif": 1.37,
+      "hareketli_ort": 0.851
+    },
+    "Bulaşık Deterjanı 750 ml": {
+      "hgb": 0.713,
+      "mevsimsel_naif": 0.849,
+      "hareketli_ort": 0.735
+    },
+    "Tuvalet Kağıdı 32'li": {
+      "hgb": 0.841,
+      "mevsimsel_naif": 1.253,
+      "hareketli_ort": 0.857
+    },
+    "Kağıt Peçete 100'lü": {
+      "hgb": 0.8,
+      "mevsimsel_naif": 1.132,
+      "hareketli_ort": 0.789
+    },
+    "Diş Macunu 75 ml": {
+      "hgb": 0.945,
+      "mevsimsel_naif": 1.185,
+      "hareketli_ort": 0.946
+    },
+    "Şampuan 400 ml": {
+      "hgb": 0.897,
+      "mevsimsel_naif": 1.385,
+      "hareketli_ort": 0.893
+    },
+    "Muz": {
+      "hgb": 0.468,
+      "mevsimsel_naif": 0.763,
+      "hareketli_ort": 0.476
+    },
+    "Elma": {
+      "hgb": 0.411,
+      "mevsimsel_naif": 0.591,
+      "hareketli_ort": 0.436
+    },
+    "Portakal": {
+      "hgb": 0.562,
+      "mevsimsel_naif": 0.548,
+      "hareketli_ort": 0.448
+    },
+    "Brokoli": {
+      "hgb": 0.743,
+      "mevsimsel_naif": 0.887,
+      "hareketli_ort": 0.662
+    },
+    "Havuç": {
+      "hgb": 0.469,
+      "mevsimsel_naif": 0.608,
+      "hareketli_ort": 0.463
+    }
+  }
+}

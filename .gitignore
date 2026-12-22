@@ -1,0 +1,16 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+data/*.db
+data/*.db-wal
+data/*.db-shm
+data/tts/
+data/talep_simulasyonu.csv
+models/*.pt
+models/*.joblib
+results/runs/
+docs/~$*
+*.log
+Teslim/
+docs/out/

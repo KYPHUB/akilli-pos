@@ -1,0 +1,47 @@
+{
+  "gelistirme_kumesi": {
+    "komut_sayisi": 60,
+    "intent_dogruluk": 1.0,
+    "amount_dogruluk": 1.0,
+    "customer_dogruluk": 1.0,
+    "tam_dogruluk": 1.0,
+    "hatalar": []
+  },
+  "ayrik_test_kumesi": {
+    "komut_sayisi": 40,
+    "intent_dogruluk": 1.0,
+    "amount_dogruluk": 0.975,
+    "customer_dogruluk": 0.975,
+    "tam_dogruluk": 0.95,
+    "hatalar": [
+      {
+        "metin": "Hüseyin Aslan'a 150 lira yaz",
+        "beklenen": {
+          "intent": "borc",
+          "amount": 150,
+          "customer": null
+        },
+        "bulunan": {
+          "intent": "borc",
+          "amount": 150.0,
+          "customer": "Hüseyin Arslan",
+          "uyari": []
+        }
+      },
+      {
+        "metin": "Zeynep Doğan'ın hesabına bir şey yaz",
+        "beklenen": {
+          "intent": "borc",
+          "amount": null,
+          "customer": "Zeynep Doğan"
+        },
+        "bulunan": {
+          "intent": "borc",
+          "amount": 1.0,
+          "customer": "Zeynep Doğan",
+          "uyari": []
+        }
+      }
+    ]
+  }
+}

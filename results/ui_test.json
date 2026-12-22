@@ -1,0 +1,246 @@
+{
+  "basarili": 48,
+  "toplam": 48,
+  "adimlar": [
+    {
+      "ad": "Yanlış parolada hata mesajı",
+      "ok": true,
+      "ayrinti": "Kullanıcı adı veya parola hatalı."
+    },
+    {
+      "ad": "Doğru parolayla giriş",
+      "ok": true,
+      "ayrinti": ""
+    },
+    {
+      "ad": "Ana pencere 1,5 saniyeden kısa sürede açıldı",
+      "ok": true,
+      "ayrinti": "0.51 sn"
+    },
+    {
+      "ad": "Uyarılar listelendi",
+      "ok": true,
+      "ayrinti": "12 uyarı"
+    },
+    {
+      "ad": "Ürün resmine tıklayınca sepete eklendi",
+      "ok": true,
+      "ayrinti": ""
+    },
+    {
+      "ad": "Barkodla ekleme (süt × 2)",
+      "ok": true,
+      "ayrinti": ""
+    },
+    {
+      "ad": "Geçersiz barkod reddedildi",
+      "ok": true,
+      "ayrinti": ""
+    },
+    {
+      "ad": "Ada göre süzme",
+      "ok": true,
+      "ayrinti": ""
+    },
+    {
+      "ad": "SKT indirimi sepete kendiliğinden uygulandı",
+      "ok": true,
+      "ayrinti": "%40, 36 TL"
+    },
+    {
+      "ad": "Stoktan fazlası sepete girmedi",
+      "ok": true,
+      "ayrinti": "4 adet"
+    },
+    {
+      "ad": "Sepet bekletildi",
+      "ok": true,
+      "ayrinti": ""
+    },
+    {
+      "ad": "Bekleyen sepet geri çağrıldı",
+      "ok": true,
+      "ayrinti": ""
+    },
+    {
+      "ad": "Eksik nakitte satış engellendi",
+      "ok": true,
+      "ayrinti": "407,75 ₺ eksik"
+    },
+    {
+      "ad": "Nakit satış, para üstü ve stok düşümü",
+      "ok": true,
+      "ayrinti": "Para üstü 582,25 ₺"
+    },
+    {
+      "ad": "İndirim satış kaydına yazıldı",
+      "ok": true,
+      "ayrinti": ""
+    },
+    {
+      "ad": "Fiş PDF olarak kaydedildi",
+      "ok": true,
+      "ayrinti": ""
+    },
+    {
+      "ad": "Yarım müşteri adıyla veresiye engellendi",
+      "ok": true,
+      "ayrinti": ""
+    },
+    {
+      "ad": "Veresiye doğru müşteriye yazıldı",
+      "ok": true,
+      "ayrinti": "567.85 → 887.85"
+    },
+    {
+      "ad": "Tarihi geçen ürün satışa kapalı",
+      "ok": true,
+      "ayrinti": "3 adet ayrıldı"
+    },
+    {
+      "ad": "Görüntü modeli arka planda hazırlandı",
+      "ok": true,
+      "ayrinti": "açılıştan 7.8 sn sonra"
+    },
+    {
+      "ad": "Fotoğraftan ürün tanıma ve sayma",
+      "ok": true,
+      "ayrinti": "{'Portakal': 5, 'Elma': 2}, 0.15 sn"
+    },
+    {
+      "ad": "Sayılan adet sepete miktar olarak geçti",
+      "ok": true,
+      "ayrinti": ""
+    },
+    {
+      "ad": "Yazılı komut anlaşıldı",
+      "ok": true,
+      "ayrinti": ""
+    },
+    {
+      "ad": "Onaylanan komut cari hesaba işlendi",
+      "ok": true,
+      "ayrinti": "1785.05 → 2035.05"
+    },
+    {
+      "ad": "Boş kayıt engellendi",
+      "ok": true,
+      "ayrinti": ""
+    },
+    {
+      "ad": "Ses dosyasından komut",
+      "ok": true,
+      "ayrinti": "“Mehmet Demir 1500 Türk Lirası ödeme yaptı.”, 0.47 sn"
+    },
+    {
+      "ad": "Hatalı barkodla ürün kaydedilmedi",
+      "ok": true,
+      "ayrinti": "Barkod geçersiz (GS1 kontrol basamağı hatalı)."
+    },
+    {
+      "ad": "Fotoğraflı yeni ürün eklendi",
+      "ok": true,
+      "ayrinti": ""
+    },
+    {
+      "ad": "SKT'li stok girişi indirimi başlattı",
+      "ok": true,
+      "ayrinti": "%25, 2 gün kala"
+    },
+    {
+      "ad": "Sayım düzeltmesi",
+      "ok": true,
+      "ayrinti": ""
+    },
+    {
+      "ad": "Liste görünümü",
+      "ok": true,
+      "ayrinti": ""
+    },
+    {
+      "ad": "Tarihi geçen parti fireye ayrıldı",
+      "ok": true,
+      "ayrinti": ""
+    },
+    {
+      "ad": "Stok defteri tutarlı",
+      "ok": true,
+      "ayrinti": ""
+    },
+    {
+      "ad": "Müşteri arama",
+      "ok": true,
+      "ayrinti": ""
+    },
+    {
+      "ad": "Mağaza verisiyle 14 günlük tahmin",
+      "ok": true,
+      "ayrinti": "36 ürün, 0.47 sn"
+    },
+    {
+      "ad": "Sipariş listesi dosyaya yazıldı",
+      "ok": true,
+      "ayrinti": ""
+    },
+    {
+      "ad": "Kullanıcının satış dosyasından tahmin",
+      "ok": true,
+      "ayrinti": ""
+    },
+    {
+      "ad": "Hatalı dosyada anlaşılır uyarı",
+      "ok": true,
+      "ayrinti": "Dosya tablo olarak okunamadı (ParserError). CSV veya Excel d"
+    },
+    {
+      "ad": "Excel raporu ekrandaki ciroyla aynı",
+      "ok": true,
+      "ayrinti": "363.192,00 ₺"
+    },
+    {
+      "ad": "Yardımcı soruyu cevapladı",
+      "ok": true,
+      "ayrinti": ""
+    },
+    {
+      "ad": "Rehber turu bütün ekranları gezdi",
+      "ok": true,
+      "ayrinti": "15 adım"
+    },
+    {
+      "ad": "Rehber açıkken kısayol ödeme almaz, Esc kapatır",
+      "ok": true,
+      "ayrinti": ""
+    },
+    {
+      "ad": "Hızlı aramadan müşteriye gidildi",
+      "ok": true,
+      "ayrinti": ""
+    },
+    {
+      "ad": "Koyu tema açıldı ve hatırlandı",
+      "ok": true,
+      "ayrinti": ""
+    },
+    {
+      "ad": "Mantıksız indirim kademesi reddedildi",
+      "ok": true,
+      "ayrinti": "Tarihe daha az kalan üründe indirim daha düşük olamaz."
+    },
+    {
+      "ad": "İndirim kademesi değişti",
+      "ok": true,
+      "ayrinti": ""
+    },
+    {
+      "ad": "Yedek alındı ve açılabiliyor",
+      "ok": true,
+      "ayrinti": ""
+    },
+    {
+      "ad": "Kasiyer rapor ve fiyat değişikliğine erişemiyor",
+      "ok": true,
+      "ayrinti": ""
+    }
+  ]
+}

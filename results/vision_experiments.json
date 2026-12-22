@@ -1,0 +1,135 @@
+{
+  "deneyler": {
+    "A_tum_ag_lr0.01": {
+      "dogrulama": {
+        "mAP50": 0.2359,
+        "mAP50_95": 0.1156,
+        "precision": 0.2828,
+        "recall": 0.2924
+      },
+      "egitim_dk": 0.0,
+      "agirlik": "D:\\Tasarım Projesi\\results\\runs\\finetune\\weights\\best.pt"
+    },
+    "B_n_dondur10_lr0.001": {
+      "dogrulama": {
+        "mAP50": 0.2665,
+        "mAP50_95": 0.1488,
+        "precision": 0.4075,
+        "recall": 0.254
+      },
+      "egitim_dk": 4.5,
+      "agirlik": "D:\\Tasarım Projesi\\results\\runs\\B_n_dondur10_lr0.001\\weights\\best.pt"
+    },
+    "C_n_dondur10_lr0.001_mozaik": {
+      "dogrulama": {
+        "mAP50": 0.2962,
+        "mAP50_95": 0.1435,
+        "precision": 0.3056,
+        "recall": 0.3013
+      },
+      "egitim_dk": 3.7,
+      "agirlik": "D:\\Tasarım Projesi\\results\\runs\\C_n_dondur10_lr0.001_mozaik\\weights\\best.pt"
+    },
+    "D_s_dondur10_lr0.001": {
+      "dogrulama": {
+        "mAP50": 0.2762,
+        "mAP50_95": 0.163,
+        "precision": 0.3685,
+        "recall": 0.3162
+      },
+      "egitim_dk": 4.8,
+      "agirlik": "D:\\Tasarım Projesi\\results\\runs\\D_s_dondur10_lr0.001\\weights\\best.pt"
+    },
+    "P_on_egitimli_coco": {
+      "dogrulama": {
+        "mAP50": 0.3348,
+        "mAP50_95": 0.215,
+        "precision": 0.3749,
+        "recall": 0.3737
+      },
+      "egitim_dk": 0.0,
+      "agirlik": "D:\\Tasarım Projesi\\models\\yolov8n.pt"
+    },
+    "E_n_coco80_bas_korunur": {
+      "dogrulama": {
+        "mAP50": 0.3083,
+        "mAP50_95": 0.1823,
+        "precision": 0.3034,
+        "recall": 0.4023
+      },
+      "egitim_dk": 2.3,
+      "agirlik": "D:\\Tasarım Projesi\\results\\runs\\E_n_coco80_bas_korunur\\weights\\best.pt"
+    },
+    "F_on_egitimli_yolov8s": {
+      "dogrulama": {
+        "mAP50": 0.3672,
+        "mAP50_95": 0.2479,
+        "precision": 0.4282,
+        "recall": 0.391
+      },
+      "egitim_dk": 0.0,
+      "agirlik": "D:\\Tasarım Projesi\\models\\yolov8s.pt"
+    }
+  },
+  "secilen": "F_on_egitimli_yolov8s",
+  "secilen_test": {
+    "ortalama": {
+      "mAP50": 0.4985,
+      "mAP50_95": 0.3309,
+      "precision": 0.4431,
+      "recall": 0.5542
+    },
+    "sinif_bazli": {
+      "muz": {
+        "precision": 0.461,
+        "recall": 0.3579,
+        "mAP50": 0.4575,
+        "mAP50_95": 0.2681
+      },
+      "elma": {
+        "precision": 0.4668,
+        "recall": 0.4231,
+        "mAP50": 0.4074,
+        "mAP50_95": 0.2852
+      },
+      "portakal": {
+        "precision": 0.5038,
+        "recall": 0.7615,
+        "mAP50": 0.6098,
+        "mAP50_95": 0.4583
+      },
+      "brokoli": {
+        "precision": 0.4976,
+        "recall": 0.6286,
+        "mAP50": 0.5397,
+        "mAP50_95": 0.3113
+      },
+      "havuc": {
+        "precision": 0.2864,
+        "recall": 0.6,
+        "mAP50": 0.478,
+        "mAP50_95": 0.3318
+      }
+    },
+    "hiz_ms": {
+      "preprocess": 0.23,
+      "inference": 6.96,
+      "loss": 0.0,
+      "postprocess": 0.78
+    }
+  },
+  "bilgi_amacli_test": {
+    "P_on_egitimli_coco": {
+      "mAP50": 0.455,
+      "mAP50_95": 0.2899,
+      "precision": 0.5097,
+      "recall": 0.5201
+    },
+    "E_n_coco80_bas_korunur": {
+      "mAP50": 0.4205,
+      "mAP50_95": 0.2579,
+      "precision": 0.4878,
+      "recall": 0.4209
+    }
+  }
+}

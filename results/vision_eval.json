@@ -1,0 +1,128 @@
+{
+  "veri_seti": {
+    "train": {
+      "goruntu": 210,
+      "nesne": {
+        "brokoli": 193,
+        "havuc": 227,
+        "portakal": 182,
+        "elma": 137,
+        "muz": 230
+      }
+    },
+    "val": {
+      "goruntu": 45,
+      "nesne": {
+        "portakal": 46,
+        "havuc": 78,
+        "brokoli": 46,
+        "elma": 43,
+        "muz": 40
+      }
+    },
+    "test": {
+      "goruntu": 46,
+      "nesne": {
+        "elma": 26,
+        "brokoli": 70,
+        "muz": 95,
+        "portakal": 28,
+        "havuc": 45
+      }
+    }
+  },
+  "epoch": 80,
+  "egitim_suresi_dk": 9.6,
+  "on_egitimli_yolov8n": {
+    "sinif_bazli": {
+      "muz": {
+        "precision": 0.5875,
+        "recall": 0.3474,
+        "mAP50": 0.3954,
+        "mAP50_95": 0.2319
+      },
+      "elma": {
+        "precision": 0.5089,
+        "recall": 0.4389,
+        "mAP50": 0.3781,
+        "mAP50_95": 0.2294
+      },
+      "portakal": {
+        "precision": 0.5141,
+        "recall": 0.7143,
+        "mAP50": 0.568,
+        "mAP50_95": 0.4295
+      },
+      "brokoli": {
+        "precision": 0.5752,
+        "recall": 0.5,
+        "mAP50": 0.5003,
+        "mAP50_95": 0.278
+      },
+      "havuc": {
+        "precision": 0.3625,
+        "recall": 0.6,
+        "mAP50": 0.4335,
+        "mAP50_95": 0.2806
+      }
+    },
+    "ortalama": {
+      "precision": 0.5096,
+      "recall": 0.5201,
+      "mAP50": 0.4551,
+      "mAP50_95": 0.2899
+    },
+    "hiz_ms": {
+      "preprocess": 26.2,
+      "inference": 20.57,
+      "loss": 0.0,
+      "postprocess": 8.92
+    }
+  },
+  "ince_ayarli_yolov8n": {
+    "sinif_bazli": {
+      "muz": {
+        "precision": 0.3973,
+        "recall": 0.1053,
+        "mAP50": 0.1576,
+        "mAP50_95": 0.0623
+      },
+      "elma": {
+        "precision": 0.6019,
+        "recall": 0.2915,
+        "mAP50": 0.2944,
+        "mAP50_95": 0.1879
+      },
+      "portakal": {
+        "precision": 0.3952,
+        "recall": 0.2857,
+        "mAP50": 0.2559,
+        "mAP50_95": 0.1766
+      },
+      "brokoli": {
+        "precision": 0.3967,
+        "recall": 0.4,
+        "mAP50": 0.3345,
+        "mAP50_95": 0.1393
+      },
+      "havuc": {
+        "precision": 0.5995,
+        "recall": 0.2889,
+        "mAP50": 0.3786,
+        "mAP50_95": 0.2363
+      }
+    },
+    "ortalama": {
+      "precision": 0.4781,
+      "recall": 0.2743,
+      "mAP50": 0.2842,
+      "mAP50_95": 0.1605
+    },
+    "hiz_ms": {
+      "preprocess": 22.46,
+      "inference": 16.11,
+      "loss": 0.0,
+      "postprocess": 15.82
+    }
+  }
+}

@@ -1,0 +1,980 @@
+[
+  {
+    "model": "base",
+    "isim_istemi": true,
+    "gurultu_snr_db": null,
+    "WER": 0.2776,
+    "RTF": 0.078,
+    "ort_sure_sn": 0.26,
+    "niyet": 0.9,
+    "tutar": 0.825,
+    "musteri": 0.975,
+    "tam": 0.7,
+    "ornek_cikti": [
+      [
+        "Selin Koç'a altı yüz lira borç kaydı aç",
+        "Selin Koç'a altı yüz lira borç kaydı aç."
+      ],
+      [
+        "Hasan Kurt'un 340 liralık ödemesini al",
+        "Hasan Kurtun 340 liralık ödemesini al."
+      ],
+      [
+        "Murat Çetin veresiyeden 85 lira ödedi",
+        "Murat Çetin verisi Yeden 85 lira ödedi."
+      ],
+      [
+        "Elif Aslan'ın defterine 27 lira 40 kuruş yaz",
+        "Elif Aslan'ın defterine 27 lira kırk kuruş yaz."
+      ],
+      [
+        "İbrahim Kılıç nakit olarak 900 lira bıraktı borcundan düş",
+        "İbrahim Kılıçmına kit olarak 900 lira bıraktı borcundan düş."
+      ],
+      [
+        "Zeynep Doğan'a yüz on lira veresiye mal verdim",
+        "Zeynep Doğan'a 110 lira verisiye mal verdim."
+      ]
+    ],
+    "hatalar": [
+      {
+        "metin": "Emine Yıldız, Ali Lira Ödedi.",
+        "beklenen": {
+          "intent": "tahsilat",
+          "amount": 50,
+          "customer": "Emine Yıldız"
+        },
+        "bulunan": {
+          "intent": "tahsilat",
+          "amount": null,
+          "customer": "Emine Yıldız",
+          "uyari": []
+        }
+      },
+      {
+        "metin": "Fatma Çelik'in borcuna 19 lira daha ekli.",
+        "beklenen": {
+          "intent": "borc",
+          "amount": 19,
+          "customer": "Fatma Çelik"
+        },
+        "bulunan": {
+          "intent": null,
+          "amount": 19.0,
+          "customer": "Fatma Çelik",
+          "uyari": []
+        }
+      },
+      {
+        "metin": "Ayşe Kaya, 233 lira borçlandı.",
+        "beklenen": {
+          "intent": "borc",
+          "amount": 230,
+          "customer": "Ayşe Kaya"
+        },
+        "bulunan": {
+          "intent": "borc",
+          "amount": 233.0,
+          "customer": "Ayşe Kaya",
+          "uyari": []
+        }
+      },
+      {
+        "metin": "Hasan Amca'ya 55 lira verisi.",
+        "beklenen": {
+          "intent": "borc",
+          "amount": 55,
+          "customer": "Hasan Kurt"
+        },
+        "bulunan": {
+          "intent": null,
+          "amount": 55.0,
+          "customer": "Hasan Kurt",
+          "uyari": []
+        }
+      },
+      {
+        "metin": "Murat Çetin'in tüm borcu olan 4101'yi ödedi.",
+        "beklenen": {
+          "intent": "tahsilat",
+          "amount": 410,
+          "customer": "Murat Çetin"
+        },
+        "bulunan": {
+          "intent": "tahsilat",
+          "amount": null,
+          "customer": "Murat Çetin",
+          "uyari": []
+        }
+      },
+      {
+        "metin": "Zeynep Doğan altı 140 Türk Lirası hesabını kapattı.",
+        "beklenen": {
+          "intent": "tahsilat",
+          "amount": 640,
+          "customer": "Zeynep Doğan"
+        },
+        "bulunan": {
+          "intent": "tahsilat",
+          "amount": 140.0,
+          "customer": "Zeynep Doğan",
+          "uyari": []
+        }
+      },
+      {
+        "metin": "Hüseyin Arslan'a 99,1999 lira borç yaz.",
+        "beklenen": {
+          "intent": "borc",
+          "amount": 99.99,
+          "customer": "Hüseyin Arslan"
+        },
+        "bulunan": {
+          "intent": "borc",
+          "amount": 99.2,
+          "customer": "Hüseyin Arslan",
+          "uyari": []
+        }
+      },
+      {
+        "metin": "Hatice Aydın 200 altmış lira verdi.",
+        "beklenen": {
+          "intent": "tahsilat",
+          "amount": 260,
+          "customer": "Hatice Aydın"
+        },
+        "bulunan": {
+          "intent": "tahsilat",
+          "amount": 60.0,
+          "customer": "Hatice Aydın",
+          "uyari": []
+        }
+      },
+      {
+        "metin": "Ahmet Yılmaz'ın borcundan 300 lira mahsubet.",
+        "beklenen": {
+          "intent": "tahsilat",
+          "amount": 300,
+          "customer": "Ahmet Yılmaz"
+        },
+        "bulunan": {
+          "intent": null,
+          "amount": 300.0,
+          "customer": "Ahmet Yılmaz",
+          "uyari": []
+        }
+      },
+      {
+        "metin": "Murata Yüz Nirayaz.",
+        "beklenen": {
+          "intent": "borc",
+          "amount": 100,
+          "customer": "Murat Çetin"
+        },
+        "bulunan": {
+          "intent": null,
+          "amount": 100.0,
+          "customer": "Murat Çetin",
+          "uyari": []
+        }
+      },
+      {
+        "metin": "Hüseyin Aslan'a 150 lira yaz.",
+        "beklenen": {
+          "intent": "borc",
+          "amount": 150,
+          "customer": null
+        },
+        "bulunan": {
+          "intent": "borc",
+          "amount": 150.0,
+          "customer": "Hüseyin Arslan",
+          "uyari": []
+        }
+      },
+      {
+        "metin": "Zeynep Doğan'ın hesabını bir şey yaz.",
+        "beklenen": {
+          "intent": "borc",
+          "amount": null,
+          "customer": "Zeynep Doğan"
+        },
+        "bulunan": {
+          "intent": "borc",
+          "amount": 1.0,
+          "customer": "Zeynep Doğan",
+          "uyari": []
+        }
+      }
+    ]
+  },
+  {
+    "model": "small",
+    "isim_istemi": false,
+    "gurultu_snr_db": null,
+    "WER": 0.2167,
+    "RTF": 0.129,
+    "ort_sure_sn": 0.43,
+    "niyet": 1.0,
+    "tutar": 0.85,
+    "musteri": 0.875,
+    "tam": 0.75,
+    "ornek_cikti": [
+      [
+        "Selin Koç'a altı yüz lira borç kaydı aç",
+        "Selin koca 600 lira borç kaydı aç."
+      ],
+      [
+        "Hasan Kurt'un 340 liralık ödemesini al",
+        "Hasan Kurt'un 3-140 liralık ödemesini al."
+      ],
+      [
+        "Murat Çetin veresiyeden 85 lira ödedi",
+        "Murat Çetin veresi eden 85 lira ödedi."
+      ],
+      [
+        "Elif Aslan'ın defterine 27 lira 40 kuruş yaz",
+        "Elif Aslan'ın defterine 27 lira 40 kuruş yaz."
+      ],
+      [
+        "İbrahim Kılıç nakit olarak 900 lira bıraktı borcundan düş",
+        "İbrahim kılıç nakit olarak 900 lira bıraktı borcundan düş."
+      ],
+      [
+        "Zeynep Doğan'a yüz on lira veresiye mal verdim",
+        "Zeynep Doğan'a 110 lira verisiye mal verdim."
+      ]
+    ],
+    "hatalar": [
+      {
+        "metin": "Hasan Kurt'un 3-140 liralık ödemesini al.",
+        "beklenen": {
+          "intent": "tahsilat",
+          "amount": 340,
+          "customer": "Hasan Kurt"
+        },
+        "bulunan": {
+          "intent": "tahsilat",
+          "amount": null,
+          "customer": "Hasan Kurt",
+          "uyari": []
+        }
+      },
+      {
+        "metin": "Hatice Aydın'ın hesabına 3-145 lira borç geç.",
+        "beklenen": {
+          "intent": "borc",
+          "amount": 345,
+          "customer": "Hatice Aydın"
+        },
+        "bulunan": {
+          "intent": "borc",
+          "amount": null,
+          "customer": "Hatice Aydın",
+          "uyari": []
+        }
+      },
+      {
+        "metin": "Ali Özgür ki 64 lira veresiye.",
+        "beklenen": {
+          "intent": "borc",
+          "amount": 64,
+          "customer": "Ali Öztürk"
+        },
+        "bulunan": {
+          "intent": "borc",
+          "amount": 64.0,
+          "customer": "Ali Öztürk",
+          "uyari": [
+            "Birden fazla müşteri eşleşiyor, lütfen onay ekranından seçin."
+          ]
+        }
+      },
+      {
+        "metin": "Zeynep Doğan 644 lirası hesabını kapattı.",
+        "beklenen": {
+          "intent": "tahsilat",
+          "amount": 640,
+          "customer": "Zeynep Doğan"
+        },
+        "bulunan": {
+          "intent": "tahsilat",
+          "amount": 644.0,
+          "customer": "Zeynep Doğan",
+          "uyari": []
+        }
+      },
+      {
+        "metin": "Ali Özdürk'ün hesabına 700 lira yazılsın.",
+        "beklenen": {
+          "intent": "borc",
+          "amount": 700,
+          "customer": "Ali Öztürk"
+        },
+        "bulunan": {
+          "intent": "borc",
+          "amount": 700.0,
+          "customer": "Ali Öztürk",
+          "uyari": [
+            "Birden fazla müşteri eşleşiyor, lütfen onay ekranından seçin."
+          ]
+        }
+      },
+      {
+        "metin": "Ahmet Yılmaz'ın borcundan 3-100 lira mahsup ettik.",
+        "beklenen": {
+          "intent": "tahsilat",
+          "amount": 300,
+          "customer": "Ahmet Yılmaz"
+        },
+        "bulunan": {
+          "intent": "tahsilat",
+          "amount": null,
+          "customer": "Ahmet Yılmaz",
+          "uyari": []
+        }
+      },
+      {
+        "metin": "Ali Karabindira ödedi.",
+        "beklenen": {
+          "intent": "tahsilat",
+          "amount": 1000,
+          "customer": "Ali Kara"
+        },
+        "bulunan": {
+          "intent": "tahsilat",
+          "amount": null,
+          "customer": "Ali Öztürk",
+          "uyari": [
+            "Birden fazla müşteri eşleşiyor, lütfen onay ekranından seçin."
+          ]
+        }
+      },
+      {
+        "metin": "nurata 100 lira yaz",
+        "beklenen": {
+          "intent": "borc",
+          "amount": 100,
+          "customer": "Murat Çetin"
+        },
+        "bulunan": {
+          "intent": "borc",
+          "amount": 100.0,
+          "customer": null,
+          "uyari": [
+            "Müşteri adı tanınamadı."
+          ]
+        }
+      },
+      {
+        "metin": "Hüseyin Aslan'a 150 lira yaz.",
+        "beklenen": {
+          "intent": "borc",
+          "amount": 150,
+          "customer": null
+        },
+        "bulunan": {
+          "intent": "borc",
+          "amount": 150.0,
+          "customer": "Hüseyin Arslan",
+          "uyari": []
+        }
+      },
+      {
+        "metin": "Zeynep Doğan'ın hesabına bir şey yaz.",
+        "beklenen": {
+          "intent": "borc",
+          "amount": null,
+          "customer": "Zeynep Doğan"
+        },
+        "bulunan": {
+          "intent": "borc",
+          "amount": 1.0,
+          "customer": "Zeynep Doğan",
+          "uyari": []
+        }
+      }
+    ]
+  },
+  {
+    "model": "small",
+    "isim_istemi": true,
+    "gurultu_snr_db": null,
+    "WER": 0.1977,
+    "RTF": 0.139,
+    "ort_sure_sn": 0.46,
+    "niyet": 1.0,
+    "tutar": 0.85,
+    "musteri": 0.975,
+    "tam": 0.825,
+    "ornek_cikti": [
+      [
+        "Selin Koç'a altı yüz lira borç kaydı aç",
+        "Selin Koça 600 lira borç kaydı aç."
+      ],
+      [
+        "Hasan Kurt'un 340 liralık ödemesini al",
+        "Hasan Kurt'un 3-140 liralık ödemesini al."
+      ],
+      [
+        "Murat Çetin veresiyeden 85 lira ödedi",
+        "Murat Çetin veresi eden 85 lira ödedi."
+      ],
+      [
+        "Elif Aslan'ın defterine 27 lira 40 kuruş yaz",
+        "Elif Aslan'ın defterine 27 lira 40 kuruş yaz."
+      ],
+      [
+        "İbrahim Kılıç nakit olarak 900 lira bıraktı borcundan düş",
+        "İbrahim Kılıç nakit olarak 900 lira bıraktı borcundan düş."
+      ],
+      [
+        "Zeynep Doğan'a yüz on lira veresiye mal verdim",
+        "Zeynep Doğan'a 110 lira verisiye mal verdim."
+      ]
+    ],
+    "hatalar": [
+      {
+        "metin": "Hasan Kurt'un 3-140 liralık ödemesini al.",
+        "beklenen": {
+          "intent": "tahsilat",
+          "amount": 340,
+          "customer": "Hasan Kurt"
+        },
+        "bulunan": {
+          "intent": "tahsilat",
+          "amount": null,
+          "customer": "Hasan Kurt",
+          "uyari": []
+        }
+      },
+      {
+        "metin": "Hatice Aydının hesabına 3-145 lira borç geç.",
+        "beklenen": {
+          "intent": "borc",
+          "amount": 345,
+          "customer": "Hatice Aydın"
+        },
+        "bulunan": {
+          "intent": "borc",
+          "amount": null,
+          "customer": "Hatice Aydın",
+          "uyari": []
+        }
+      },
+      {
+        "metin": "Zeynep Doğan 644 lirası hesabını kapattı.",
+        "beklenen": {
+          "intent": "tahsilat",
+          "amount": 640,
+          "customer": "Zeynep Doğan"
+        },
+        "bulunan": {
+          "intent": "tahsilat",
+          "amount": 644.0,
+          "customer": "Zeynep Doğan",
+          "uyari": []
+        }
+      },
+      {
+        "metin": "Ahmet Yılmaz'ın borcundan 3-100 lira mahsup ettik.",
+        "beklenen": {
+          "intent": "tahsilat",
+          "amount": 300,
+          "customer": "Ahmet Yılmaz"
+        },
+        "bulunan": {
+          "intent": "tahsilat",
+          "amount": null,
+          "customer": "Ahmet Yılmaz",
+          "uyari": []
+        }
+      },
+      {
+        "metin": "Selin Koça 3455 lirası veresiye.",
+        "beklenen": {
+          "intent": "borc",
+          "amount": 3450,
+          "customer": "Selin Koç"
+        },
+        "bulunan": {
+          "intent": "borc",
+          "amount": 3455.0,
+          "customer": "Selin Koç",
+          "uyari": []
+        }
+      },
+      {
+        "metin": "Hüseyin Arslan'a 150 lira yaz.",
+        "beklenen": {
+          "intent": "borc",
+          "amount": 150,
+          "customer": null
+        },
+        "bulunan": {
+          "intent": "borc",
+          "amount": 150.0,
+          "customer": "Hüseyin Arslan",
+          "uyari": []
+        }
+      },
+      {
+        "metin": "Zeynep Doğan'ın hesabına bir şey yaz.",
+        "beklenen": {
+          "intent": "borc",
+          "amount": null,
+          "customer": "Zeynep Doğan"
+        },
+        "bulunan": {
+          "intent": "borc",
+          "amount": 1.0,
+          "customer": "Zeynep Doğan",
+          "uyari": []
+        }
+      }
+    ]
+  },
+  {
+    "model": "medium",
+    "isim_istemi": true,
+    "gurultu_snr_db": null,
+    "WER": 0.2205,
+    "RTF": 0.215,
+    "ort_sure_sn": 0.71,
+    "niyet": 1.0,
+    "tutar": 0.925,
+    "musteri": 0.975,
+    "tam": 0.9,
+    "ornek_cikti": [
+      [
+        "Selin Koç'a altı yüz lira borç kaydı aç",
+        "Selin Koç'a 600 lira borç kaydı aç."
+      ],
+      [
+        "Hasan Kurt'un 340 liralık ödemesini al",
+        "Hasan Kurt'un 3 140 liralık ödemesini al."
+      ],
+      [
+        "Murat Çetin veresiyeden 85 lira ödedi",
+        "Murat Çetin veresi yeden seksen beş lira ödedi."
+      ],
+      [
+        "Elif Aslan'ın defterine 27 lira 40 kuruş yaz",
+        "Elif Aslanın defterine 27 lira 40 kuruş yaz."
+      ],
+      [
+        "İbrahim Kılıç nakit olarak 900 lira bıraktı borcundan düş",
+        "İbrahim Kılıç nakit olarak 900 lira bıraktı borcundan düş."
+      ],
+      [
+        "Zeynep Doğan'a yüz on lira veresiye mal verdim",
+        "Zeynep Doğan'a 110 lira verisiye mal verdim."
+      ]
+    ],
+    "hatalar": [
+      {
+        "metin": "Hasan Kurt'un 3 140 liralık ödemesini al.",
+        "beklenen": {
+          "intent": "tahsilat",
+          "amount": 340,
+          "customer": "Hasan Kurt"
+        },
+        "bulunan": {
+          "intent": "tahsilat",
+          "amount": 140.0,
+          "customer": "Hasan Kurt",
+          "uyari": []
+        }
+      },
+      {
+        "metin": "Zeynep Doğan 6 140 Türk Lirası hesabını kapattı.",
+        "beklenen": {
+          "intent": "tahsilat",
+          "amount": 640,
+          "customer": "Zeynep Doğan"
+        },
+        "bulunan": {
+          "intent": "tahsilat",
+          "amount": 140.0,
+          "customer": "Zeynep Doğan",
+          "uyari": []
+        }
+      },
+      {
+        "metin": "Hüseyin Arslan'a 150 lira yaz.",
+        "beklenen": {
+          "intent": "borc",
+          "amount": 150,
+          "customer": null
+        },
+        "bulunan": {
+          "intent": "borc",
+          "amount": 150.0,
+          "customer": "Hüseyin Arslan",
+          "uyari": []
+        }
+      },
+      {
+        "metin": "Zeynep Doğan'ın hesabına bir şey yaz.",
+        "beklenen": {
+          "intent": "borc",
+          "amount": null,
+          "customer": "Zeynep Doğan"
+        },
+        "bulunan": {
+          "intent": "borc",
+          "amount": 1.0,
+          "customer": "Zeynep Doğan",
+          "uyari": []
+        }
+      }
+    ]
+  },
+  {
+    "model": "small",
+    "isim_istemi": true,
+    "gurultu_snr_db": 10.0,
+    "WER": 0.3954,
+    "RTF": 0.191,
+    "ort_sure_sn": 0.63,
+    "niyet": 0.675,
+    "tutar": 0.625,
+    "musteri": 0.95,
+    "tam": 0.45,
+    "ornek_cikti": [
+      [
+        "Selin Koç'a altı yüz lira borç kaydı aç",
+        "Selin Koca 621 lira borç kaydı açık."
+      ],
+      [
+        "Hasan Kurt'un 340 liralık ödemesini al",
+        "Hasan Kurt'un 340 pilalık ödemesini aldı."
+      ],
+      [
+        "Murat Çetin veresiyeden 85 lira ödedi",
+        "Murat Çetin veresi yeden 85 lira ödedi."
+      ],
+      [
+        "Elif Aslan'ın defterine 27 lira 40 kuruş yaz",
+        "Elif Aslan'ın beklerine 27 lirakır kuruş yaz."
+      ],
+      [
+        "İbrahim Kılıç nakit olarak 900 lira bıraktı borcundan düş",
+        "İbrahim Kılıç natif olarak 9-100 lira bıraktı bozduğundandır."
+      ],
+      [
+        "Zeynep Doğan'a yüz on lira veresiye mal verdim",
+        "Zeynep Doğan'a 110 lira veresi yemal verdim."
+      ]
+    ],
+    "hatalar": [
+      {
+        "metin": "Selin Koca 621 lira borç kaydı açık.",
+        "beklenen": {
+          "intent": "borc",
+          "amount": 600,
+          "customer": "Selin Koç"
+        },
+        "bulunan": {
+          "intent": "borc",
+          "amount": 621.0,
+          "customer": "Selin Koç",
+          "uyari": []
+        }
+      },
+      {
+        "metin": "Elif Aslan'ın beklerine 27 lirakır kuruş yaz.",
+        "beklenen": {
+          "intent": "borc",
+          "amount": 27.4,
+          "customer": "Elif Aslan"
+        },
+        "bulunan": {
+          "intent": "borc",
+          "amount": 27.0,
+          "customer": "Elif Aslan",
+          "uyari": []
+        }
+      },
+      {
+        "metin": "İbrahim Kılıç natif olarak 9-100 lira bıraktı bozduğundandır.",
+        "beklenen": {
+          "intent": "tahsilat",
+          "amount": 900,
+          "customer": "İbrahim Kılıç"
+        },
+        "bulunan": {
+          "intent": null,
+          "amount": null,
+          "customer": "İbrahim Kılıç",
+          "uyari": []
+        }
+      },
+      {
+        "metin": "Hatice Aydın'ın hesabına 3145 lira bolç geç.",
+        "beklenen": {
+          "intent": "borc",
+          "amount": 345,
+          "customer": "Hatice Aydın"
+        },
+        "bulunan": {
+          "intent": "borc",
+          "amount": 3145.0,
+          "customer": "Hatice Aydın",
+          "uyari": []
+        }
+      },
+      {
+        "metin": "Ali Öztürk'e 64 lira veresiyim.",
+        "beklenen": {
+          "intent": "borc",
+          "amount": 64,
+          "customer": "Ali Öztürk"
+        },
+        "bulunan": {
+          "intent": null,
+          "amount": 64.0,
+          "customer": "Ali Öztürk",
+          "uyari": []
+        }
+      },
+      {
+        "metin": "Emine Yıldız, Emine Diroldu.",
+        "beklenen": {
+          "intent": "tahsilat",
+          "amount": 50,
+          "customer": "Emine Yıldız"
+        },
+        "bulunan": {
+          "intent": null,
+          "amount": null,
+          "customer": "Emine Yıldız",
+          "uyari": []
+        }
+      },
+      {
+        "metin": "Ayşe Kaya 200 otel girabı oçlandı.",
+        "beklenen": {
+          "intent": "borc",
+          "amount": 230,
+          "customer": "Ayşe Kaya"
+        },
+        "bulunan": {
+          "intent": null,
+          "amount": 200.0,
+          "customer": "Ayşe Kaya",
+          "uyari": []
+        }
+      },
+      {
+        "metin": "Selim Hanım'ın hesabından 100 lira düştü.",
+        "beklenen": {
+          "intent": "tahsilat",
+          "amount": 100,
+          "customer": "Selin Koç"
+        },
+        "bulunan": {
+          "intent": "borc",
+          "amount": 100.0,
+          "customer": "Selin Koç",
+          "uyari": []
+        }
+      },
+      {
+        "metin": "Hasan Amca'ya 55 lira veresin.",
+        "beklenen": {
+          "intent": "borc",
+          "amount": 55,
+          "customer": "Hasan Kurt"
+        },
+        "bulunan": {
+          "intent": null,
+          "amount": 55.0,
+          "customer": "Hasan Kurt",
+          "uyari": []
+        }
+      },
+      {
+        "metin": "Murat Çetin'in sonu bozuğu manzör yüzyıl bir öyledir.",
+        "beklenen": {
+          "intent": "tahsilat",
+          "amount": 410,
+          "customer": "Murat Çetin"
+        },
+        "bulunan": {
+          "intent": null,
+          "amount": 1.0,
+          "customer": "Murat Çetin",
+          "uyari": []
+        }
+      },
+      {
+        "metin": "Zeynep Doğan, Altı Yüzdürk, Türk Piyasının hesabını kapattı.",
+        "beklenen": {
+          "intent": "tahsilat",
+          "amount": 640,
+          "customer": "Zeynep Doğan"
+        },
+        "bulunan": {
+          "intent": "tahsilat",
+          "amount": 6.0,
+          "customer": "Zeynep Doğan",
+          "uyari": []
+        }
+      },
+      {
+        "metin": "Hüseyin Arslan'a 99.07.991'e borç yaz.",
+        "beklenen": {
+          "intent": "borc",
+          "amount": 99.99,
+          "customer": "Hüseyin Arslan"
+        },
+        "bulunan": {
+          "intent": "borc",
+          "amount": null,
+          "customer": "Hüseyin Arslan",
+          "uyari": []
+        }
+      },
+      {
+        "metin": "Hatice Aydın 2600 liraya verdi.",
+        "beklenen": {
+          "intent": "tahsilat",
+          "amount": 260,
+          "customer": "Hatice Aydın"
+        },
+        "bulunan": {
+          "intent": "tahsilat",
+          "amount": 2600.0,
+          "customer": "Hatice Aydın",
+          "uyari": []
+        }
+      },
+      {
+        "metin": "Mustafa Şahin'den 8-20 lira aldığın hesabındandır.",
+        "beklenen": {
+          "intent": "tahsilat",
+          "amount": 820,
+          "customer": "Mustafa Şahin"
+        },
+        "bulunan": {
+          "intent": "borc",
+          "amount": null,
+          "customer": "Mustafa Şahin",
+          "uyari": []
+        }
+      },
+      {
+        "metin": "Ahmet Yılmaz'ın borcundan üç yüz lira mahkûd etti.",
+        "beklenen": {
+          "intent": "tahsilat",
+          "amount": 300,
+          "customer": "Ahmet Yılmaz"
+        },
+        "bulunan": {
+          "intent": null,
+          "amount": 300.0,
+          "customer": "Ahmet Yılmaz",
+          "uyari": []
+        }
+      },
+      {
+        "metin": "Ali Kara bin lira üredi.",
+        "beklenen": {
+          "intent": "tahsilat",
+          "amount": 1000,
+          "customer": "Ali Kara"
+        },
+        "bulunan": {
+          "intent": null,
+          "amount": 1000.0,
+          "customer": "Ali Kara",
+          "uyari": []
+        }
+      },
+      {
+        "metin": "Selin Koçarık, Gündoğdu'yu ve Nürtül Kıvası'nda desin.",
+        "beklenen": {
+          "intent": "borc",
+          "amount": 3450,
+          "customer": "Selin Koç"
+        },
+        "bulunan": {
+          "intent": null,
+          "amount": null,
+          "customer": "Selin Koç",
+          "uyari": []
+        }
+      },
+      {
+        "metin": "Nurat Ayyuz, Miray Aslanı.",
+        "beklenen": {
+          "intent": "borc",
+          "amount": 100,
+          "customer": "Murat Çetin"
+        },
+        "bulunan": {
+          "intent": null,
+          "amount": null,
+          "customer": "Murat Çetin",
+          "uyari": []
+        }
+      },
+      {
+        "metin": "Elif Aslan'ın hesabına 42.90 kuruş veresi yaz.",
+        "beklenen": {
+          "intent": "borc",
+          "amount": 42.9,
+          "customer": "Elif Aslan"
+        },
+        "bulunan": {
+          "intent": "borc",
+          "amount": 0.43,
+          "customer": "Elif Aslan",
+          "uyari": []
+        }
+      },
+      {
+        "metin": "Hüseyin Arslan'a 150 lira gelsin.",
+        "beklenen": {
+          "intent": "borc",
+          "amount": 150,
+          "customer": null
+        },
+        "bulunan": {
+          "intent": null,
+          "amount": 150.0,
+          "customer": "Hüseyin Arslan",
+          "uyari": []
+        }
+      },
+      {
+        "metin": "Fatih, senin 200 lira ödedin.",
+        "beklenen": {
+          "intent": "tahsilat",
+          "amount": 200,
+          "customer": null
+        },
+        "bulunan": {
+          "intent": "tahsilat",
+          "amount": 200.0,
+          "customer": "Selin Koç",
+          "uyari": []
+        }
+      },
+      {
+        "metin": "Zeynep Doğan'ın hesabına bir şey yaz.",
+        "beklenen": {
+          "intent": "borc",
+          "amount": null,
+          "customer": "Zeynep Doğan"
+        },
+        "bulunan": {
+          "intent": "borc",
+          "amount": 1.0,
+          "customer": "Zeynep Doğan",
+          "uyari": []
+        }
+      }
+    ]
+  }
+]

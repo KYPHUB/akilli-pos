@@ -1,0 +1,2 @@
+Bu fotoğraflar COCO 2017 doğrulama kümesinden alınmıştır (cocodataset.org).
+Lisans: Creative Commons Attribution 4.0 (görüntü sahiplerinin Flickr lisansları geçerlidir).

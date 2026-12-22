@@ -1,0 +1,2 @@
+Bu ses dosyaları Windows Türkçe metin okuma sesiyle (Microsoft Tolga) üretilmiştir.
+Sesli Asistan sayfasında 'Ses dosyası yükle' ile denenebilir.
