@@ -69,6 +69,21 @@ def count(dets: list[Detection]) -> dict[str, int]:
     return dict(Counter(d.label for d in dets))
 
 
+# Bir tanenin yaklaşık ağırlık aralığı (kg). Yalnızca uyarı içindir, fiyatı etkilemez.
+PIECE_KG = {"muz": (0.08, 0.30), "elma": (0.08, 0.35), "portakal": (0.05, 0.40), "brokoli": (0.20, 0.90), "havuc": (0.03, 0.30)}
+
+
+def weight_warning(label: str | None, n: float, kg: float) -> str:
+    """Terazideki ağırlık sayılan adetle uyuşmuyorsa uyarı metni, uyuşuyorsa boş metin döndürür."""
+    if label not in PIECE_KG or n <= 0:
+        return ""
+    lo, hi = (n * x for x in PIECE_KG[label])
+    if lo <= kg <= hi:
+        return ""
+    aralik = f"{lo:.2f}-{hi:.2f} kg".replace(".", ",")
+    return f"Ağırlık {n:.0f} adet için {'az' if kg < lo else 'fazla'} görünüyor (yaklaşık {aralik} beklenir). Teraziyi ve adedi kontrol edin."
+
+
 class CountSmoother:
     """Kamerada kareden kareye oynayan sayıyı son karelerin ortancasıyla sabitler."""
 

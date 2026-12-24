@@ -12,9 +12,10 @@ from PyQt6.QtWidgets import QFileDialog, QLabel, QLineEdit, QWidget
 from ..config import DATA_DIR
 from ..services import products, settings
 from ..vision.camera import Camera, phone_url
-from ..vision.detector import CountSmoother, count
+from ..vision.detector import CountSmoother, count, weight_warning
 from .ai_models import MODELS
 from .kit import (Modal, Stepper, button, card, empty_state, fill_table, hbox, holder, label, make_table, pix, row_data, run_async, tl, toast, vbox)
+from .theme import T
 
 SAMPLES = DATA_DIR / "ornek_gorseller"
 IMG_FILTER = "Görüntüler (*.jpg *.jpeg *.png *.bmp *.webp)"
@@ -269,9 +270,7 @@ class VisionPage(QWidget):
             self.qty.setValue(counted[1])
         self._counted = counted
         if p is not None:
-            kg = p["unit"] == "kg"
-            self.weight_row.setVisible(kg)
-            self.unit_note.setText("Bu ürün kiloyla satılıyor; tutar ağırlıktan hesaplanır." if kg else "Sayım yanlışsa adedi düzeltin.")
+            self.weight_row.setVisible(p["unit"] == "kg")
         self._update_price()
 
     def amount(self, p) -> float:
@@ -281,6 +280,12 @@ class VisionPage(QWidget):
     def _update_price(self):
         p = self._product()
         self.price.setText(tl(p["sale_price"] * self.amount(p)) if p is not None else "")
+        if p is None:
+            return
+        kg = p["unit"] == "kg"
+        warn = weight_warning(p["vision_label"], self.qty.value(), self.weight.value()) if kg else ""
+        self.unit_note.setText(warn or ("Bu ürün kiloyla satılıyor; tutar ağırlıktan hesaplanır." if kg else "Sayım yanlışsa adedi düzeltin."))
+        self.unit_note.setStyleSheet(f"color: {T['danger']}; font-weight: 600;" if warn else "")
 
     def add_selected(self):
         p = self._product()

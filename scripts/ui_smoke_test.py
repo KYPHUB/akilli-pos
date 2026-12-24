@@ -188,7 +188,12 @@ def main():
     dt = time.perf_counter() - t0
     names = {r["id"]: r["name"] for r in db.query("SELECT id, name FROM products")}
     found = {names[k]: c for k, c in v.counts.items()}
-    check("Fotoğraftan ürün tanıma ve sayma", found == {"Elma": 2, "Portakal": 5}, f"{found}, {dt:.2f} sn")
+    v.weight.setValue(0.1)
+    az = "az görünüyor" in v.unit_note.text()
+    shot(win, "ekran_agirlik_uyarisi.png")
+    v.weight.setValue(1.0)
+    uyari_ok = az and "görünüyor" not in v.unit_note.text()
+    check("Fotoğraftan ürün tanıma ve sayma", found == {"Elma": 2, "Portakal": 5} and uyari_ok, f"{found}, {dt:.2f} sn")
     shot(win, "ekran_kamera.png")
     db.execute("UPDATE products SET unit = 'adet' WHERE name = 'Elma'")
     v.process_file(str(sample))
