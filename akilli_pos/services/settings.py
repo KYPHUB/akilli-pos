@@ -9,6 +9,8 @@ DEFAULTS = {
     "theme": "light",
     "store_name": "Akıllı Market",
     "guide_seen": False,
+    "microphone": "",        # boşsa uygun mikrofon kendiliğinden seçilir
+    "camera_url": "",        # telefon kamerasının ağ adresi
     "expiry_enabled": True,
     "expiry_rules": [[7, 10], [3, 25], [1, 40]],   # SKT'ye en çok n gün kaldıysa % indirim
 }

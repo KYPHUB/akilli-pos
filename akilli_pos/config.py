@@ -10,7 +10,6 @@ DB_PATH = DATA_DIR / "akilli_pos.db"
 VISION_CONF_THRESHOLD = 0.20     # bu güvenin altındaki kutular sayılmaz (scripts/eval_count.py ile seçildi)
 VISION_DUP_IOU = 0.60            # bundan çok örtüşen kutular aynı nesne sayılır
 COUNT_WINDOW = 7                 # kamerada adet, son 7 karenin ortancasıdır
-CAMERA_INDEX = 0
 
 # Ses tanıma
 WHISPER_MODEL = "small"          # faster-whisper model boyutu

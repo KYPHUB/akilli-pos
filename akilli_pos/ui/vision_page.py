@@ -7,13 +7,14 @@ import cv2
 import numpy as np
 from PyQt6.QtCore import QRectF, Qt, QTimer
 from PyQt6.QtGui import QImage, QPainter, QPainterPath, QPixmap
-from PyQt6.QtWidgets import QFileDialog, QLabel, QWidget
+from PyQt6.QtWidgets import QFileDialog, QLabel, QLineEdit, QWidget
 
-from ..config import CAMERA_INDEX, DATA_DIR
-from ..services import products
+from ..config import DATA_DIR
+from ..services import products, settings
+from ..vision.camera import Camera, phone_url
 from ..vision.detector import CountSmoother, count
 from .ai_models import MODELS
-from .kit import (Stepper, button, card, empty_state, fill_table, hbox, holder, label, make_table, pix, row_data, run_async, tl, toast, vbox)
+from .kit import (Modal, Stepper, button, card, empty_state, fill_table, hbox, holder, label, make_table, pix, row_data, run_async, tl, toast, vbox)
 
 SAMPLES = DATA_DIR / "ornek_gorseller"
 IMG_FILTER = "Görüntüler (*.jpg *.jpeg *.png *.bmp *.webp)"
@@ -73,6 +74,7 @@ class VisionPage(QWidget):
         self.smooth = CountSmoother()
 
         self.b_cam = button("Kamerayı aç", "camera", self.toggle_camera, "primary")
+        self.b_phone = button("Telefon kamerası", "camera", self.connect_phone, tip="Aynı ağdaki telefonu kamera olarak kullanır")
         self.b_file = button("Fotoğraf seç", "image", self.open_file)
         self.b_sample = button("Örnek fotoğraf", "file", self.open_sample, tip="Kamera olmadan denemek için")
         self.view = DropLabel(self.process_file)
@@ -81,7 +83,7 @@ class VisionPage(QWidget):
         self.view.setMinimumSize(520, 380)
         self.view.setText("Kamerayı açın ya da bir fotoğrafı buraya sürükleyin.\n\nÜrünleri aralarında boşluk bırakarak yakından gösterin.")
         self.status = label("", "muted")
-        left = card(hbox(self.b_cam, self.b_file, self.b_sample, None), (self.view, 1), self.status, spacing=12)
+        left = card(hbox(self.b_cam, self.b_phone, self.b_file, self.b_sample, None), (self.view, 1), self.status, spacing=12)
 
         self.table = make_table(["Ürün", "Adet", "Güven"], row_h=58)
         self.table.itemSelectionChanged.connect(self._product_changed)
@@ -139,15 +141,37 @@ class VisionPage(QWidget):
         if self.cap is not None:
             self.stop_camera()
             return
-        self.cap = cv2.VideoCapture(CAMERA_INDEX, cv2.CAP_DSHOW)
-        if not self.cap.isOpened():
-            self.cap = None
-            toast(self, "Kamera açılamadı. Bağlı olduğundan ve başka bir programın kullanmadığından emin olun.", "err")
-            return
+        self.start_camera()
+
+    def connect_phone(self):
+        m = Modal(self, "Telefon kamerası", ok="Bağlan", width=460)
+        m.add(label("Telefon ve bilgisayar aynı Wi-Fi ağında olmalı. Telefonda DroidCam uygulamasını açın, ekranda yazan Wi-Fi IP adresini girin.", wrap=True))
+        ip = QLineEdit(settings.get(self.ctx.db, "camera_url"))
+        ip.setPlaceholderText("192.168.1.20")
+        m.field("Telefondaki adres", ip)
+
+        def go():
+            m.url = phone_url(ip.text())
+        m.on_submit = go
+        if m.exec():
+            settings.put(self.ctx.db, "camera_url", ip.text().strip())
+            self.stop_camera()
+            self.start_camera(m.url)
+
+    def start_camera(self, url: str | None = None):
+        self.cap = Camera(url)
+        self.frame = self.last_dets = None
+        self.status.setText("Kamera açılıyor…")
         self.smooth.reset()
         self._counted = None
         self.b_cam.setText("Kamerayı kapat")
         self.timer.start(60)
+
+    def _camera_failed(self, msg):
+        phone = self.cap.url
+        self.stop_camera()
+        self.status.setText("")
+        toast(self, f"{msg} " + ("Adresi ve iki cihazın aynı ağda olduğunu kontrol edin." if phone else "Telefon kamerasını ya da fotoğraf seçmeyi deneyin."), "err")
 
     def stop_camera(self):
         self.timer.stop()
@@ -157,8 +181,18 @@ class VisionPage(QWidget):
         self.b_cam.setText("Kamerayı aç")
 
     def _tick(self):
-        ok, frame = self.cap.read() if self.cap else (False, None)
-        if not ok:
+        if self.cap is None:
+            return
+        if self.cap.error:
+            self._camera_failed(self.cap.error)
+            return
+        frame = self.cap.frame
+        if frame is None or frame is self.frame:
+            return
+        if frame[::16, ::16].std(axis=(0, 1)).max() < 2:   # tek renk kare: sürücü açık ama telefon bağlı değil
+            self.status.setText("Kamera açık ama görüntü gelmiyor. DroidCam kullanıyorsanız telefonu bağlayın.")
+            self.frame = frame
+            self._show(frame)
             return
         self.frame = frame
         if not self.busy:
@@ -187,7 +221,7 @@ class VisionPage(QWidget):
     def _on_result(self, frame, dets, ms):
         self.busy = False
         self.last_dets = dets
-        self._show(self.frame if self.cap else frame, dets)
+        self._show(self.frame if self.cap and self.frame is not None else frame, dets)
         counts = self.smooth.add(count(dets)) if self.cap else count(dets)
         self._fill(counts, MODELS.get_detector().summarize(dets), ms)
 

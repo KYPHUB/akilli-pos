@@ -6,10 +6,10 @@ from pathlib import Path
 
 from PyQt6.QtCore import QRectF, Qt, QTimer
 from PyQt6.QtGui import QPainter, QPen
-from PyQt6.QtWidgets import QAbstractButton, QFileDialog, QLineEdit, QWidget
+from PyQt6.QtWidgets import QAbstractButton, QComboBox, QFileDialog, QLineEdit, QWidget
 
 from ..config import CUSTOMER_MATCH_THRESHOLD, DATA_DIR, RECORD_SECONDS
-from ..services import customers
+from ..services import customers, settings
 from ..voice.command_parser import parse_command
 from . import icons
 from .ai_models import MODELS
@@ -70,6 +70,11 @@ class VoicePage(QWidget):
         for w in (self.rec_title, self.rec_status):
             w.setAlignment(Qt.AlignmentFlag.AlignCenter)
         self.b_file = button("Ses dosyası seç", "file", self.open_audio, tip="WAV, MP3, M4A veya WhatsApp sesli mesajı (OGG)")
+        self.device = QComboBox()
+        self.device.setMinimumWidth(320)
+        self.device.setToolTip("Dinlenecek mikrofon")
+        self.device.activated.connect(lambda *_: settings.put(ctx.db, "microphone", self.device.currentText()))
+        self.heard = 0.0
         self.text = QLineEdit()
         self.text.setPlaceholderText("Ya da komutu buraya yazıp Enter'a basın")
         self.text.returnPressed.connect(self.parse)
@@ -82,6 +87,7 @@ class VoicePage(QWidget):
         lay.addWidget(self.mic, 0, Qt.AlignmentFlag.AlignHCenter)
         lay.addWidget(self.rec_title)
         lay.addWidget(self.rec_status)
+        lay.addWidget(self.device, 0, Qt.AlignmentFlag.AlignHCenter)
         lay.addWidget(self.b_file, 0, Qt.AlignmentFlag.AlignHCenter)
         lay.addStretch(1)
         lay.addLayout(hbox((self.text, 1), button("Anla", on=self.parse)))
@@ -102,6 +108,7 @@ class VoicePage(QWidget):
         self.count.setInterval(50)
         self.count.timeout.connect(self._tick)
         self.refresh()
+        self.load_devices()
         self.on_models_changed()
 
     # ---------------------------------------------------- durum
@@ -109,6 +116,24 @@ class VoicePage(QWidget):
         self.names = customers.all_names(self.ctx.db)
         fill_customers(self.customer, self.names)
         self._show_balance()
+
+    def load_devices(self):
+        """Mikrofon listesini doldurur; önceki seçim yoksa ilk gerçek mikrofon seçilir."""
+        from ..voice import asr
+        try:
+            found = asr.input_devices()
+        except Exception:  # noqa: BLE001  (ses sürücüsü yoksa yazıyla devam edilir)
+            found = []
+        self.device.clear()
+        for i, name in found:
+            self.device.addItem(name, i)
+        self.device.setCurrentIndex(max(0, self.device.findText(settings.get(self.ctx.db, "microphone"))) if found else -1)
+        self.device.setVisible(bool(found))
+
+    def showEvent(self, e):
+        super().showEvent(e)
+        if self.mic.isEnabled():
+            self.load_devices()
 
     def on_models_changed(self):
         if self.count.isActive():
@@ -125,6 +150,7 @@ class VoicePage(QWidget):
 
     def _busy(self, on: bool, title: str = "", msg: str = ""):
         self.mic.setEnabled(not on)
+        self.device.setEnabled(not on)
         self.b_file.setEnabled(not on)
         self.rec_title.setText(title or "Mikrofona basıp konuşun")
         if msg:
@@ -137,17 +163,22 @@ class VoicePage(QWidget):
     def start_record(self):
         from ..voice import asr
         self._busy(True, "Dinliyorum…", "Örneğin: “Ahmet Yılmaz'ın hesabına 250 lira yaz”")
-        self.left = RECORD_SECONDS
+        self.left, self.heard = RECORD_SECONDS, 0.0
+        dev = self.device.currentData()
         self.count.start()
         names = [n for _, n in self.names]
 
         def work():
-            return asr.transcribe(asr.record(RECORD_SECONDS), names)
+            return asr.transcribe(asr.record(RECORD_SECONDS, device=dev), names)
 
         run_async(work, on_done=self._on_asr, on_error=self._on_asr_error)
 
     def _tick(self):
+        from ..voice import asr
         self.left -= 0.05
+        self.heard = max(self.heard, asr.level)
+        if self.left < RECORD_SECONDS - 1:
+            self.rec_status.setText("Sesiniz geliyor, konuşmaya devam edin." if self.heard >= asr.SILENCE_PEAK * 3 else "Henüz ses gelmiyor. Biraz daha yüksek sesle konuşun.")
         if self.left > 0:
             self.mic.set_progress(self.left / RECORD_SECONDS)
         else:
@@ -179,6 +210,9 @@ class VoicePage(QWidget):
     def _on_asr_error(self, msg):
         self._busy(False)
         self.on_models_changed()
+        if msg.startswith("Mikrofondan ses gelmedi"):
+            error(self, msg)
+            return
         error(self, f"Ses alınamadı ya da yazıya çevrilemedi. Komutu yazarak devam edebilirsiniz.\n\nAyrıntı: {msg}")
 
     # ---------------------------------------------------- ayrıştırma ve kayıt
